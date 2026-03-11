@@ -38,14 +38,8 @@ require_once ABS_PLUGIN_DIR . 'includes/class-abs-ajax.php';
  */
 class Apartment_Booking_System {
     
-    /**
-     * Single instance of the class
-     */
     private static $instance = null;
     
-    /**
-     * Get instance
-     */
     public static function get_instance() {
         if (self::$instance === null) {
             self::$instance = new self();
@@ -53,17 +47,10 @@ class Apartment_Booking_System {
         return self::$instance;
     }
     
-    /**
-     * Constructor
-     */
     private function __construct() {
-        // Initialize components
         add_action('plugins_loaded', array($this, 'init'));
         
-        // Activation hook
         register_activation_hook(__FILE__, array($this, 'activate'));
-        
-        // Deactivation hook
         register_deactivation_hook(__FILE__, array($this, 'deactivate'));
     }
     
@@ -71,10 +58,8 @@ class Apartment_Booking_System {
      * Initialize plugin
      */
     public function init() {
-        // Load text domain
         load_plugin_textdomain('apartment-booking', false, dirname(plugin_basename(__FILE__)) . '/languages');
         
-        // Initialize classes
         ABS_Post_Type::get_instance();
         ABS_Booking::get_instance();
         ABS_Email::get_instance();
@@ -85,24 +70,53 @@ class Apartment_Booking_System {
     
     /**
      * Plugin activation
+     * 
+     * IMPORTANT: We must register the post type BEFORE flushing rewrite rules,
+     * otherwise WordPress doesn't know about our CPT URLs and returns 404.
      */
     public function activate() {
-        // Create database tables
+        // Step 1: Create DB tables and set options first
         $this->create_tables();
-        
-        // Flush rewrite rules
-        flush_rewrite_rules();
-        
-        // Set default options
         $this->set_default_options();
+
+        // Step 2: Manually register the post type so WordPress knows about it
+        // before we flush (activation hook fires before 'init')
+        $this->register_post_type_for_activation();
+
+        // Step 3: NOW flush rewrite rules so the CPT permalinks work immediately
+        flush_rewrite_rules();
     }
     
     /**
      * Plugin deactivation
      */
     public function deactivate() {
-        // Flush rewrite rules
         flush_rewrite_rules();
+    }
+
+    /**
+     * Register the post type during activation so flush_rewrite_rules() works.
+     * This mirrors what ABS_Post_Type does on 'init', but we call it directly
+     * here because activation runs before 'init'.
+     */
+    private function register_post_type_for_activation() {
+        if ( post_type_exists( 'abs_apartment' ) ) {
+            return;
+        }
+
+        register_post_type('abs_apartment', array(
+            'public'             => true,
+            'publicly_queryable' => true,
+            'show_ui'            => true,
+            'show_in_menu'       => true,
+            'query_var'          => true,
+            'rewrite'            => array('slug' => 'apartment'),
+            'capability_type'    => 'post',
+            'has_archive'        => true,
+            'hierarchical'       => false,
+            'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
+            'show_in_rest'       => true,
+        ));
     }
     
     /**
@@ -112,9 +126,7 @@ class Apartment_Booking_System {
         global $wpdb;
         
         $charset_collate = $wpdb->get_charset_collate();
-        
-        // Bookings table
-        $bookings_table = $wpdb->prefix . 'abs_bookings';
+        $bookings_table  = $wpdb->prefix . 'abs_bookings';
         
         $sql = "CREATE TABLE IF NOT EXISTS $bookings_table (
             id bigint(20) NOT NULL AUTO_INCREMENT,
@@ -145,15 +157,15 @@ class Apartment_Booking_System {
      * Set default options
      */
     private function set_default_options() {
-        $default_options = array(
-            'abs_check_in_time' => '14:30',
-            'abs_check_out_time' => '11:00',
-            'abs_admin_email' => get_option('admin_email'),
-            'abs_email_from_name' => get_bloginfo('name'),
+        $defaults = array(
+            'abs_check_in_time'    => '14:30',
+            'abs_check_out_time'   => '11:00',
+            'abs_admin_email'      => get_option('admin_email'),
+            'abs_email_from_name'  => get_bloginfo('name'),
             'abs_email_from_email' => get_option('admin_email'),
         );
         
-        foreach ($default_options as $key => $value) {
+        foreach ($defaults as $key => $value) {
             if (get_option($key) === false) {
                 add_option($key, $value);
             }
@@ -166,5 +178,4 @@ function abs_init() {
     return Apartment_Booking_System::get_instance();
 }
 
-// Start the plugin
 abs_init();
