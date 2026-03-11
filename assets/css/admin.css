@@ -1,0 +1,257 @@
+/* Apartment Booking System - Admin Styles */
+
+/* Admin Table Styles */
+.wp-list-table .abs-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wp-list-table .abs-status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.wp-list-table .abs-status-confirmed {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.wp-list-table .abs-status-cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.wp-list-table .abs-status-completed {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Meta Box Styles */
+.abs-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.abs-features-grid label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
+}
+
+.abs-features-grid input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Gallery Styles */
+.abs-gallery-container {
+    padding: 10px;
+}
+
+.abs-gallery-preview {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.abs-gallery-image {
+    position: relative;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.abs-gallery-image img {
+    display: block;
+}
+
+.abs-remove-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.3s;
+}
+
+.abs-remove-image:hover {
+    background: #c82333;
+}
+
+.abs-upload-gallery,
+.abs-clear-gallery {
+    margin-right: 10px;
+}
+
+/* Booking Details Page */
+.abs-booking-details {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.abs-booking-details h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.abs-booking-details .form-table th {
+    width: 200px;
+    font-weight: 600;
+}
+
+.abs-booking-details .form-table td {
+    padding: 15px 10px;
+}
+
+/* Booking Actions */
+.abs-booking-actions {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.abs-booking-actions .button {
+    margin-right: 10px;
+}
+
+/* Settings Page */
+.abs-settings-section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.abs-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Notices */
+.abs-notice {
+    padding: 12px;
+    margin: 15px 0;
+    border-left: 4px solid;
+    background: #fff;
+}
+
+.abs-notice.success {
+    border-color: #46b450;
+    background: #ecf7ed;
+}
+
+.abs-notice.error {
+    border-color: #dc3232;
+    background: #fef7f7;
+}
+
+.abs-notice.warning {
+    border-color: #ffb900;
+    background: #fff8e5;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .abs-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .abs-booking-details .form-table th,
+    .abs-booking-details .form-table td {
+        display: block;
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .abs-booking-details .form-table th {
+        border-bottom: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .abs-features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Loading Spinner */
+.abs-loading {
+    position: relative;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.abs-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: abs-spin 1s linear infinite;
+}
+
+@keyframes abs-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Dashboard Widget Styles */
+.abs-dashboard-widget {
+    padding: 12px;
+}
+
+.abs-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.abs-stat-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid #e5e5e5;
+}
+
+.abs-stat-box .stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2271b1;
+    display: block;
+}
+
+.abs-stat-box .stat-label {
+    font-size: 13px;
+    color: #646970;
+    margin-top: 5px;
+}
